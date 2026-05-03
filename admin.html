@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>Admin PDD - Galeri Irmanufa</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+      <div class="login-card">
+        <div class="login-icon">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h2>Admin Panel</h2>
+        <p>Masukkan sandi untuk melanjutkan</p>
+        <div class="password-input">
+          <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            id="adminPass"
+            placeholder="Sandi Admin"
+            autofocus
+          />
+        </div>
+        <button class="login-btn" onclick="checkLogin()">
+          <i class="fas fa-arrow-right"></i> Masuk
+        </button>
+        <button class="back-btn" onclick="location.href = 'index.html'">
+          <i class="fas fa-arrow-left"></i> Kembali
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content" id="adminContent" style="display: none">
+      <!-- Header -->
+      <div class="admin-header">
+        <div class="admin-header-inner">
+          <div class="admin-logo">
+            <i class="fas fa-user-shield"></i>
+            <div>
+              <h3>Admin Panel</h3>
+              <p>Kelola Galeri Irmanufa</p>
+            </div>
+          </div>
+          <div class="admin-header-actions">
+            <button class="icon-btn" onclick="exportData()" title="Export Data">
+              <i class="fas fa-download"></i>
+            </button>
+            <button class="icon-btn" onclick="logout()" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+            <button
+              class="icon-btn"
+              onclick="location.href = 'index.html'"
+              title="Lihat Galeri"
+            >
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-container">
+        <!-- Form Tambah/Edit -->
+        <div class="admin-card">
+          <div class="card-title" id="formTitle">
+            <i class="fas fa-plus-circle"></i> Tambah Kegiatan
+          </div>
+          <form id="kegiatanForm">
+            <input type="hidden" id="editId" />
+            <div class="form-group">
+              <label>Nama Kegiatan</label>
+              <input
+                type="text"
+                id="namaKegiatan"
+                class="form-control"
+                placeholder="Contoh: Seminar Nasional 2026"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Link Google Drive</label>
+              <input
+                type="url"
+                id="linkDrive"
+                class="form-control"
+                placeholder="https://drive.google.com/drive/folders/..."
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>URL Logo (opsional)</label>
+              <input
+                type="url"
+                id="logoUrl"
+                class="form-control"
+                placeholder="https://... atau kosongkan"
+              />
+              <small class="form-hint">Kosongkan untuk gambar default</small>
+            </div>
+            <div class="logo-preview" id="logoPreview">
+              <img id="previewImg" src="" alt="Preview" />
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn btn-primary">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="cancelBtn">
+                Batal
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Daftar Kegiatan -->
+        <div class="admin-card">
+          <div class="card-title">
+            <i class="fas fa-list"></i> Daftar Kegiatan
+            <span class="badge" id="totalBadge">0</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Logo</th>
+                  <th>Nama</th>
+                  <th>Drive</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kegiatanList">
+                <tr>
+                  <td colspan="4" class="text-center">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      const ADMIN_PASSWORD = "irmanufa2026";
+
+      function checkLogin() {
+        const pass = document.getElementById("adminPass").value;
+        if (pass === ADMIN_PASSWORD) {
+          localStorage.setItem("admin_logged", "true");
+          document.getElementById("loginScreen").style.display = "none";
+          document.getElementById("adminContent").style.display = "block";
+          setTimeout(() => {
+            if (typeof renderAdminTable === "function") renderAdminTable();
+            if (typeof setupAdminForm === "function") setupAdminForm();
+          }, 100);
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Salah!",
+            text: "Sandi yang dimasukkan salah",
+            confirmButtonColor: "#667eea",
+          });
+          document.getElementById("adminPass").value = "";
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("admin_logged");
+        document.getElementById("loginScreen").style.display = "flex";
+        document.getElementById("adminContent").style.display = "none";
+        Swal.fire({
+          icon: "success",
+          title: "Logout",
+          text: "Berhasil keluar",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+      }
+
+      function exportData() {
+        const data = getData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "galeri_irmanufa_backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        Swal.fire({
+          icon: "success",
+          title: "Export Berhasil",
+          text: "Data telah disimpan",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (localStorage.getItem("admin_logged") === "true") {
+          document.getElementById("loginScreen").style.display = "none";
+          document.getElementById("adminContent").style.display = "block";
+          setTimeout(() => {
+            if (typeof renderAdminTable === "function") renderAdminTable();
+            if (typeof setupAdminForm === "function") setupAdminForm();
+          }, 100);
+        }
+        document
+          .getElementById("adminPass")
+          .addEventListener("keypress", (e) => {
+            if (e.key === "Enter") checkLogin();
+          });
+      });
+    </script>
+  </body>
+</html>

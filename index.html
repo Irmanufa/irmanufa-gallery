@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>Galeri Irmanufa - Dokumentasi Kegiatan</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-images"></i>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">Galeri Irmanufa</span>
+            <span class="logo-sub">Divisi PDD</span>
+          </div>
+        </div>
+        <button class="menu-btn" id="menuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-images"></i>
+          <span>Menu</span>
+        </div>
+        <button class="close-sidebar" id="closeSidebar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="sidebar-menu">
+        <button class="sidebar-item" onclick="location.href = 'index.html'">
+          <i class="fas fa-home"></i>
+          <span>Beranda</span>
+        </button>
+        <button class="sidebar-item" onclick="goToAdmin()">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Panel</span>
+        </button>
+      </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        Live Update
+      </div>
+      <h1 class="hero-title">Arsip <span class="highlight">Kenangan</span></h1>
+      <p class="hero-desc">
+        Dokumentasi seluruh kegiatan Irmanufa dalam satu tempat
+      </p>
+      <div class="stats" id="stats">
+        <div class="stat-card">
+          <i class="fas fa-folder-open"></i>
+          <div class="stat-info">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">Kegiatan</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fab fa-google-drive"></i>
+          <div class="stat-info">
+            <span class="stat-value">Drive</span>
+            <span class="stat-label">Terintegrasi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="search-section">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari kegiatan..." />
+        <button class="clear-btn" id="clearBtn" style="display: none">
+          <i class="fas fa-times-circle"></i>
+        </button>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="grid">
+          <i class="fas fa-th-large"></i>
+        </button>
+        <button class="view-btn" data-view="list">
+          <i class="fas fa-list-ul"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="container">
+        <div class="grid-view" id="gridView"></div>
+        <div class="list-view" id="listView" style="display: none"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026 Galeri Irmanufa - Divisi PDD</p>
+      <p class="footer-small">Dikelola oleh tim PDD dengan ❤️</p>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <i class="fas fa-sync-alt"></i>
+      <span>Data diperbarui!</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
